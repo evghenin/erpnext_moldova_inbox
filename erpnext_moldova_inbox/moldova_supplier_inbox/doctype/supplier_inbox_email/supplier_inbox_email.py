@@ -14,5 +14,15 @@ class SupplierInboxEmail(Document):
 
 	@frappe.whitelist()
 	def retry_handlers(self):
+		"""Run Failed and Skipped handlers again. A processed row keeps its document."""
+		changed = False
+		for row in self.handlers:
+			if row.status != "Skipped":
+				continue
+			row.status = "Queued"
+			row.error = None
+			changed = True
+		if changed:
+			self.save(ignore_permissions=True)
 		queue_handlers(self.name)
-		return _("Failed handlers and handlers with no row were queued again.")
+		return _("Skipped handlers, failed handlers, and handlers with no row were queued again.")

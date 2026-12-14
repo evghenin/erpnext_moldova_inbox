@@ -11,7 +11,7 @@ The app stores one **Supplier Inbox Email** per incoming message. Other Moldova 
 - The list shows the original supplier, not the mailbox that forwarded the message. A Gmail-style "Forwarded message" block supplies the sender name, sender email, and subject. Without that block, the Communication sender and subject are used, with a leading Fwd/Re removed from the subject.
 - Handlers read files only from the Supplier Inbox Email. A loose attachment is linked there to the file already stored on the Communication, without a second copy. Zip archives are not linked; their files are extracted and saved as new files, including a zip nested inside another zip. A broken or encrypted archive does not cancel the letter or the other files.
 - After insert, every `inbound_email_handlers` hook is queued separately. One handler failure does not stop the others.
-- A child table records each handler as `Queued`, `Processed`, `Skipped`, or `Failed`. The **Retry Handlers** button runs only `Failed` handlers and handlers that have no row yet.
+- A child table records each handler as `Queued`, `Processed`, `Skipped`, or `Failed`. The **Retry Handlers** button runs `Skipped` and `Failed` handlers, and handlers that have no row yet. A `Processed` row is left as it is.
 
 ### Handler contract
 
@@ -35,17 +35,17 @@ EFactura, banking, and other apps keep working when Inbox is not installed. Thei
 
 ### Installation
 
-Requires ERPNext / Frappe v15. Install release **1.0.1**:
+Requires ERPNext / Frappe v15. Install release **1.0.2**:
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app https://github.com/evghenin/erpnext_moldova_inbox.git --branch v1.0.1
+bench get-app https://github.com/evghenin/erpnext_moldova_inbox.git --branch v1.0.2
 bench --site your-site install-app erpnext_moldova_inbox
 bench --site your-site migrate
 bench restart
 ```
 
-`bench get-app` checks out the tag `v1.0.1`. On the Email Account, **Append To** for the IMAP folder must be **Supplier Inbox Email**. **Supplier Inbox Settings** can set that, together with incoming mail and sync of messages that were already read.
+`bench get-app` checks out the tag `v1.0.2`. On the Email Account, **Append To** for the IMAP folder must be **Supplier Inbox Email**. **Supplier Inbox Settings** can set that, together with incoming mail and sync of messages that were already read.
 
 ### Update
 
@@ -55,7 +55,7 @@ From the bench, move the app to the release tag and migrate. This does not switc
 cd $PATH_TO_YOUR_BENCH
 cd apps/erpnext_moldova_inbox
 git fetch --tags
-git checkout v1.0.1
+git checkout v1.0.2
 cd ../..
 bench --site your-site migrate
 bench build --app erpnext_moldova_inbox

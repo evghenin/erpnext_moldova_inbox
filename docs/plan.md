@@ -25,7 +25,7 @@ Child table **Supplier Inbox Email Handler**:
 - error text
 - attempt time
 
-A retry enqueues `Failed` rows and handlers that have no row. `Processed` and `Skipped` are not called again.
+A retry enqueues `Skipped` rows, `Failed` rows, and handlers that have no row. `Processed` is not called again. A later save of the email does not call `Skipped` or `Processed` on its own.
 
 ## Dispatch
 
