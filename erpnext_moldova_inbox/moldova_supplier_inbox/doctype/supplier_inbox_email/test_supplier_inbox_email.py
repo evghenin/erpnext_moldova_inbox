@@ -172,6 +172,23 @@ class TestInboundEmail(FrappeTestCase):
 		self.assertTrue(doc.handlers[0].reference_name)
 		self.assertTrue(doc.handlers[0].attempt_time)
 
+	def test_retry_runs_skipped_and_failed_handlers_again(self):
+		doc = self._make_inbound(run=False)
+		queue_handlers(doc.name)
+		doc.reload()
+		processed_calls = len(frappe.flags.inbox_processed)
+		skipped_calls = frappe.flags.inbox_skipped
+		failed_calls = frappe.flags.inbox_failed
+		doc.retry_handlers()
+		self.assertEqual(len(frappe.flags.inbox_processed), processed_calls)
+		self.assertEqual(frappe.flags.inbox_skipped, skipped_calls + 1)
+		self.assertEqual(frappe.flags.inbox_failed, failed_calls + 1)
+		doc.reload()
+		by_handler = {row.handler: row.status for row in doc.handlers}
+		self.assertEqual(by_handler[self._paths[0]], "Failed")
+		self.assertEqual(by_handler[self._paths[1]], "Processed")
+		self.assertEqual(by_handler[self._paths[2]], "Skipped")
+
 	def test_second_pass_skips_finished_handlers(self):
 		doc = self._make_inbound(run=False)
 		queue_handlers(doc.name)

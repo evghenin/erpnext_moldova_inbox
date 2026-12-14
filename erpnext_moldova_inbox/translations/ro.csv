@@ -14,6 +14,7 @@ Error,Eroare
 Every received message already has a Supplier Inbox Email.,Fiecare mesaj primit are deja un Supplier Inbox Email.
 Failed,Eșuat
 Failed handlers and handlers with no row were queued again.,Procesatorii eșuați și cei fără rând au fost puși din nou în coadă.
+Skipped handlers, failed handlers, and handlers with no row were queued again.,Procesatorii omiși, cei eșuați și cei fără rând au fost puși din nou în coadă.
 Handler,Procesator
 Handlers,Procesatori
 Moldova Supplier Inbox,Moldova Supplier Inbox
